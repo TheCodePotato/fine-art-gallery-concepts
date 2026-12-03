@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Sami Baaklini</title>
+  <meta name="description" content="Inquire directly about original oil and acrylic paintings, private viewings, or exhibitions by Sami Baaklini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html" aria-label="Sami Baaklini — Home">
+        <img class="brand__logo" src="../../assets/images/logo.png?v=2" alt="Sami Baaklini">
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" data-nav-menu aria-label="Primary navigation">
+        <a class="site-nav__link" href="./index.html">Home</a>
+        <a class="site-nav__link" href="./gallery.html">Works</a>
+        <a class="site-nav__link" href="./artist.html">The Artist</a>
+        <a class="site-nav__link" href="./contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="contact-room" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="contact-wall-col">
+          <div class="contact-wall-hang">
+            <img
+              class="wall-artwork contact-wall-img"
+              src="../../assets/images/painting.png"
+              alt="Crimson Cadence hung on the limestone wall"
+            >
+          </div>
+
+          <div class="contact-direct">
+            <h2 class="contact-direct__title">Studio Channels</h2>
+            <p class="contact-direct__copy">
+              Follow recent canvases from the studio or write directly regarding acquisitions, private viewings, and exhibition loans.
+            </p>
+            <div class="social-row">
+              <a
+                class="social-link"
+                href="https://www.facebook.com/sami.baaklini"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                <span>Facebook</span>
+              </a>
+
+              <a
+                class="social-link"
+                href="https://www.instagram.com/sami_baaklini/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="inquiry-ledger">
+          <h1 class="inquiry-ledger__title" id="contact-title">Collector Inquiry</h1>
+          <p class="inquiry-ledger__lead">
+            Write directly about an artwork, dimensions, shipping, or a private studio viewing.
+          </p>
+
+          <form
+            class="form-stack"
+            action="#demo-inquiry"
+            method="POST"
+            data-demo-contact-form
+          >
+            <div class="field">
+              <label class="field__label" for="contact-name">Full Name</label>
+              <input
+                class="field__input"
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-email">Email Address</label>
+              <input
+                class="field__input"
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-message">Message</label>
+              <textarea
+                class="field__textarea"
+                id="contact-message"
+                name="message"
+                placeholder="Share the painting title or how we can assist you…"
+                required
+              ></textarea>
+            </div>
+
+            <div>
+              <button class="btn btn--primary" type="submit">Send Inquiry</button>
+            </div>
+            <p data-demo-contact-status role="status" aria-live="polite" style="margin:8px 0 0;font-size:0.9rem;color:#2b3a32;"></p>
+          </form>
+          <script>
+            (function () {
+              var f = document.querySelector('[data-demo-contact-form]');
+              var s = document.querySelector('[data-demo-contact-status]');
+              if (!f || !s) return;
+              f.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (typeof f.reportValidity === 'function' && !f.reportValidity()) return;
+                s.textContent = 'Demo preview: your inquiry is formatted and ready. In production, this submits directly to the studio inbox.';
+                f.reset();
+              });
+            })();
+          </script>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <a class="site-footer__wordmark" href="./index.html">Sami Baaklini</a>
+
+        <div class="site-footer__nav">
+          <a class="site-footer__link" href="./gallery.html">Works</a>
+          <a class="site-footer__link" href="./artist.html">The Artist</a>
+          <a class="site-footer__link" href="./contact.html" aria-current="page">Inquire</a>
+          <a class="site-footer__link site-footer__link--studio" href="./admin.html">Studio</a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">© 2026 Sami Baaklini — All Paintings Reserved</p>
+
+        <div class="site-footer__social">
+          <a
+            class="footer-social-link"
+            href="https://www.facebook.com/sami.baaklini"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sami Baaklini on Facebook"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a
+            class="footer-social-link"
+            href="https://www.instagram.com/sami_baaklini/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sami Baaklini on Instagram"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

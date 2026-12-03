@@ -1,0 +1,1686 @@
+/* ==========================================================================
+   Sunlit Mediterranean Limestone Museum Wall — Sami Baaklini
+   Continuous architectural limestone wall, raking daylight shadow, zero chrome
+   ========================================================================== */
+
+:root {
+  --wall-limestone: #EAE8E3;
+  --wall-daylight: #F3F1EC;
+  --wall-shadow: #E2DFD7;
+  --floor-limestone: #DFDCD3;
+  --wall-wash:
+    radial-gradient(
+      ellipse 980px 720px at 14% 0%,
+      rgba(255, 254, 250, 0.78) 0%,
+      rgba(244, 242, 237, 0.28) 48%,
+      rgba(234, 232, 227, 0) 82%
+    ),
+    radial-gradient(
+      ellipse 720px 560px at 90% 220px,
+      rgba(216, 212, 202, 0.24) 0%,
+      rgba(234, 232, 227, 0) 76%
+    );
+
+  --surface-paper: #F4F2ED;
+  --surface-pure: #FAF9F6;
+
+  --ink: #151513;
+  --ink-soft: #2E2D29;
+  --stone: #5A5852;
+  --brass: #6E5E4B;
+  --brass-soft: rgba(110, 94, 75, 0.14);
+  --rule: rgba(21, 21, 19, 0.11);
+  --rule-strong: rgba(21, 21, 19, 0.24);
+
+  --ok-bg: #E7F1EA;
+  --ok-ink: #1E4D2E;
+  --err-bg: #F6E9E6;
+  --err-ink: #8E2C22;
+  --info-bg: #E5E2DA;
+  --info-ink: #35332E;
+
+  --admin-border: rgba(21, 21, 19, 0.16);
+  --admin-surface: #F4F2ED;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --container: 1240px;
+  --gutter: clamp(20px, 4.5vw, 56px);
+  --header-h: 82px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--wall-limestone);
+  background-image: var(--wall-wash);
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--surface-pure);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ==========================================================================
+   Chrome-Free Gallery Header (No Border, No Blur Bar, 4 Quiet Links)
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  background: transparent;
+  border: 0;
+}
+
+.site-header__inner {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.brand__logo {
+  display: block;
+  height: clamp(38px, 4.4vw, 48px);
+  width: auto;
+  object-fit: contain;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 1.24rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.nav-toggle {
+  display: none;
+  appearance: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 6px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.nav-toggle:hover {
+  color: var(--brass);
+}
+
+.nav-toggle__bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.nav-toggle__bars span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transition: transform 220ms var(--ease-museum), opacity 180ms ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 34px);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--stone);
+  transition: color 180ms ease;
+}
+
+.site-nav__link:hover {
+  color: var(--ink);
+}
+
+.site-nav__link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.site-nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background: var(--brass);
+}
+
+/* ==========================================================================
+   Quiet Architectural Links & Functional Buttons
+   ========================================================================== */
+
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  position: relative;
+  transition: color 180ms ease;
+}
+
+.quiet-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background: var(--brass);
+  transition: background-color 180ms ease, transform 220ms var(--ease-museum);
+  transform-origin: left center;
+}
+
+.quiet-link:hover {
+  color: var(--brass);
+}
+
+.quiet-link:hover::after {
+  background: var(--ink);
+}
+
+.quiet-link__arrow {
+  display: inline-block;
+  transition: transform 220ms var(--ease-museum);
+}
+
+.quiet-link:hover .quiet-link__arrow {
+  transform: translateX(4px);
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface-paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn:hover {
+  border-color: var(--brass);
+  background: var(--surface-pure);
+}
+
+.btn--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface-pure);
+}
+
+.btn--primary:hover {
+  background: #2C2B28;
+  border-color: #2C2B28;
+  color: var(--surface-pure);
+}
+
+.btn--danger {
+  border-color: rgba(142, 44, 34, 0.36);
+  color: var(--err-ink);
+  background: var(--surface-paper);
+}
+
+.btn--danger:hover {
+  background: var(--err-bg);
+  border-color: rgba(142, 44, 34, 0.62);
+}
+
+/* ==========================================================================
+   Direct-on-Wall Artwork Hanging & Silkscreened Wall Typography
+   Flush 6px museum float-frame + directional upper-left daylight cast shadow
+   ========================================================================== */
+
+.wall-artwork {
+  display: block;
+  width: auto;
+  height: auto;
+  box-sizing: content-box;
+  max-width: calc(100% - 12px);
+  object-fit: contain;
+  border: 6px solid #171614;
+  outline: 1px solid rgba(255, 255, 255, 0.18);
+  outline-offset: -6px;
+  box-shadow:
+    1px 2px 3px rgba(21, 21, 19, 0.22),
+    10px 18px 28px -8px rgba(21, 21, 19, 0.25),
+    24px 40px 66px -18px rgba(21, 21, 19, 0.28);
+  transition:
+    transform 360ms var(--ease-museum),
+    box-shadow 360ms var(--ease-museum),
+    border-color 240ms ease,
+    border-width 240ms ease;
+}
+
+/* Silkscreened direct-on-wall museum typography (zero boxes, zero borders) */
+.wall-placard {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.wall-placard__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: clamp(1.28rem, 1.8vw, 1.56rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.wall-placard__note {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  font-style: italic;
+  font-size: 1.02rem;
+  font-weight: 300;
+  line-height: 1.48;
+  color: var(--ink-soft);
+  max-width: 34ch;
+}
+
+.wall-placard__meta {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   HOME PAGE — Monumental Museum Entrance Wall
+   ========================================================================== */
+
+.entrance-wall {
+  padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 9vw, 112px);
+}
+
+.entrance-wall__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(32px, 5vw, 60px);
+}
+
+.entrance-wall__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(3.2rem, 7.6vw, 6.6rem);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.entrance-wall__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.entrance-wall__trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.entrance-wall__img {
+  max-height: min(68vh, 580px);
+}
+
+.entrance-wall__trigger:hover .wall-artwork {
+  transform: translateY(-3px);
+  box-shadow:
+    1px 3px 4px rgba(21, 21, 19, 0.24),
+    12px 22px 34px -8px rgba(21, 21, 19, 0.28),
+    28px 46px 76px -18px rgba(21, 21, 19, 0.31);
+}
+
+.entrance-wall__trigger:focus-visible {
+  outline: none;
+}
+
+.entrance-wall__trigger:focus-visible .wall-artwork {
+  outline: 2px solid var(--brass);
+  outline-offset: 6px;
+}
+
+.entrance-wall__baseline {
+  width: 100%;
+  margin-top: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 28px;
+}
+
+.entrance-wall__caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+
+.entrance-wall__caption strong {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-weight: 400;
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+/* ==========================================================================
+   HOME PAGE — Asymmetric Thesis & Portrait Wall Section
+   ========================================================================== */
+
+.thesis-wall {
+  padding: clamp(120px, 14vw, 184px) 0 clamp(96px, 12vw, 152px);
+}
+
+.thesis-wall__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(44px, 7vw, 108px);
+  align-items: center;
+}
+
+.thesis-wall__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.thesis-wall__quote em {
+  font-style: italic;
+  color: var(--brass);
+}
+
+.thesis-wall__body {
+  margin: 28px 0 32px;
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: var(--stone);
+  max-width: 48ch;
+}
+
+.thesis-wall__portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.portrait-direct {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  border: 0;
+  box-shadow:
+    1px 2px 4px rgba(21, 21, 19, 0.14),
+    10px 18px 34px -10px rgba(21, 21, 19, 0.22),
+    20px 32px 58px -16px rgba(21, 21, 19, 0.18);
+}
+
+.thesis-wall__portrait-caption {
+  margin: 18px 0 0;
+  font-size: 0.82rem;
+  color: var(--stone);
+}
+
+/* ==========================================================================
+   HOME PAGE — Staggered 2-Painting Wall Preview
+   ========================================================================== */
+
+.featured-room {
+  padding: clamp(56px, 8vw, 112px) 0 clamp(120px, 14vw, 180px);
+}
+
+.featured-room__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(52px, 7vw, 88px);
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.section-subtitle {
+  margin: 12px 0 0;
+  color: var(--stone);
+  font-size: 0.96rem;
+  max-width: 50ch;
+}
+
+.featured-wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(48px, 7vw, 96px);
+  align-items: start;
+}
+
+.featured-hanging {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.featured-hanging:nth-child(even) {
+  margin-top: clamp(72px, 10vw, 144px);
+}
+
+.featured-hanging__trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.featured-hanging__img {
+  max-height: min(60vh, 500px);
+}
+
+.featured-hanging__trigger:hover .wall-artwork {
+  transform: translateY(-3px);
+  box-shadow:
+    1px 3px 4px rgba(21, 21, 19, 0.24),
+    12px 22px 34px -8px rgba(21, 21, 19, 0.28),
+    28px 46px 76px -18px rgba(21, 21, 19, 0.31);
+}
+
+.featured-hanging__trigger:focus-visible {
+  outline: none;
+}
+
+.featured-hanging__trigger:focus-visible .wall-artwork {
+  outline: 2px solid var(--brass);
+  outline-offset: 6px;
+}
+
+/* ==========================================================================
+   GALLERY PAGE — Museum Wall Walk & Sleek Gallery Wall ↔ Canvas Only Toggle
+   ========================================================================== */
+
+.gallery-intro {
+  padding: clamp(32px, 5vw, 64px) 0 clamp(36px, 5vw, 60px);
+}
+
+.gallery-intro__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 36px;
+}
+
+.gallery-intro__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.gallery-intro__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.wall-count {
+  font-size: 0.85rem;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet architectural 2-way framing mode toggle (Gallery Wall ↔ Canvas Only) */
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(244, 242, 237, 0.65);
+  gap: 2px;
+}
+
+.mode-switch__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--stone);
+  padding: 8px 16px;
+  min-height: 36px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-museum), color 200ms ease;
+}
+
+.mode-switch__btn:hover {
+  color: var(--ink);
+}
+
+.mode-switch__btn.is-active,
+.mode-switch__btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface-pure);
+}
+
+.gallery-walk-section {
+  padding: clamp(24px, 3.5vw, 44px) 0 clamp(84px, 10vw, 132px);
+}
+
+.wall-walk {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 7.5vw, 104px);
+}
+
+.wall-hanging {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(220px, 320px);
+  justify-content: start;
+  gap: clamp(24px, 4vw, 52px);
+  align-items: end;
+}
+
+.wall-hanging:nth-child(even) {
+  grid-template-columns: minmax(220px, 320px) minmax(0, auto);
+  justify-content: end;
+}
+
+.wall-hanging:nth-child(even) .wall-hanging__trigger {
+  order: 2;
+  justify-content: flex-end;
+}
+
+.wall-hanging:nth-child(even) .wall-placard {
+  order: 1;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.wall-hanging__trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  width: auto;
+  max-width: 100%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.wall-hanging__img {
+  max-height: min(60vh, 500px);
+  max-width: min(100%, 640px);
+}
+
+.wall-hanging__trigger:hover .wall-artwork {
+  transform: translateY(-3px);
+  box-shadow:
+    1px 3px 4px rgba(21, 21, 19, 0.24),
+    12px 22px 34px -8px rgba(21, 21, 19, 0.28),
+    28px 46px 76px -18px rgba(21, 21, 19, 0.31);
+}
+
+.wall-hanging__trigger:focus-visible {
+  outline: none;
+}
+
+.wall-hanging__trigger:focus-visible .wall-artwork {
+  outline: 2px solid var(--brass);
+  outline-offset: 6px;
+}
+
+.wall-hanging__placard {
+  padding-bottom: 4px;
+}
+
+/* "Canvas Only" mode: unframed raw stretched canvas floating directly on limestone */
+[data-display-mode="canvas"] .wall-artwork {
+  max-width: 100%;
+  border: 0;
+  outline: none;
+  box-shadow:
+    1px 2px 4px rgba(21, 21, 19, 0.16),
+    8px 14px 24px -8px rgba(21, 21, 19, 0.2),
+    16px 26px 46px -14px rgba(21, 21, 19, 0.18);
+}
+
+[data-display-mode="canvas"] .wall-hanging__trigger:hover .wall-artwork {
+  transform: translateY(-2px);
+  box-shadow:
+    1px 3px 5px rgba(21, 21, 19, 0.18),
+    10px 18px 28px -8px rgba(21, 21, 19, 0.24),
+    20px 32px 54px -14px rgba(21, 21, 19, 0.21);
+}
+
+[data-display-mode="canvas"] .wall-hanging__trigger:focus-visible .wall-artwork {
+  outline: 2px solid var(--brass);
+  outline-offset: 6px;
+}
+
+/* ==========================================================================
+   ARTIST PAGE — Direct-on-Wall Portrait & Monograph Biography
+   ========================================================================== */
+
+.artist-room {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(112px, 13vw, 168px);
+}
+
+.artist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(40px, 6.5vw, 96px);
+  align-items: start;
+}
+
+.artist-portrait-col {
+  position: sticky;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.artist-portrait-img {
+  max-height: 490px;
+}
+
+.artist-portrait-caption {
+  margin-top: 22px;
+}
+
+.artist-bio {
+  padding-top: 4px;
+}
+
+.artist-bio__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.artist-bio-facts {
+  margin: 28px 0 36px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.artist-fact__label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--stone);
+}
+
+.artist-fact__val {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.bio-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.bio-paragraphs p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.bio-paragraphs p:first-child {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(1.36rem, 2.2vw, 1.66rem);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.artist-bio-actions {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+/* ==========================================================================
+   CONTACT PAGE — Architectural Collector Inquiry Room
+   ========================================================================== */
+
+.contact-room {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(112px, 13vw, 168px);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(44px, 7vw, 104px);
+  align-items: start;
+}
+
+.contact-wall-col {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.contact-wall-hang {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.contact-wall-img {
+  max-height: 430px;
+}
+
+.contact-direct {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.contact-direct__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.contact-direct__copy {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  color: var(--stone);
+  line-height: 1.66;
+  max-width: 40ch;
+}
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.social-link:hover {
+  color: var(--brass);
+}
+
+.inquiry-ledger {
+  padding-top: 4px;
+}
+
+.inquiry-ledger__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.inquiry-ledger__lead {
+  margin: 14px 0 36px;
+  font-size: 0.96rem;
+  color: var(--stone);
+  max-width: 44ch;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field__hint {
+  font-weight: 400;
+  color: var(--stone);
+}
+
+.field__input,
+.field__textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(250, 249, 246, 0.72);
+  color: var(--ink);
+  font-size: 0.96rem;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field__textarea {
+  min-height: 148px;
+  resize: vertical;
+  line-height: 1.58;
+}
+
+.field__input:focus,
+.field__textarea:focus {
+  outline: none;
+  border-color: var(--brass);
+  background: var(--surface-pure);
+  box-shadow: 0 0 0 3px var(--brass-soft);
+}
+
+/* ==========================================================================
+   ADMIN PAGE — 3-Step Studio Upload Room (Sunlit Limestone Harmonized)
+   ========================================================================== */
+
+.studio-room {
+  padding: clamp(32px, 5vw, 60px) 0 clamp(88px, 10vw, 136px);
+}
+
+.studio-intro {
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.studio-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-paper);
+  border: 1px solid var(--rule);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.step-pill__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass);
+  flex-shrink: 0;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.studio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.studio-panel {
+  background: var(--surface-paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: clamp(22px, 3vw, 30px);
+  min-width: 0;
+}
+
+.studio-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.studio-panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--wall-limestone);
+  border: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.studio-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dropzone {
+  position: relative;
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--wall-limestone);
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+  border-color: var(--brass);
+  background: var(--floor-limestone);
+}
+
+.dropzone:focus-visible,
+[data-admin-dropzone]:focus-within {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+  border-color: var(--brass);
+}
+
+.dropzone__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-pure);
+  border: 1px solid var(--rule);
+  color: var(--brass);
+  margin-bottom: 10px;
+}
+
+.dropzone__title {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dropzone__hint {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+.dropzone__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.upload-preview {
+  margin-top: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--wall-limestone);
+  padding: 14px;
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.upload-preview__placeholder {
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+.upload-preview[data-has-image="true"] .upload-preview__placeholder {
+  display: none;
+}
+
+.upload-preview__info {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--stone);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.upload-preview__info:empty {
+  display: none;
+}
+
+.admin-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.optional-fields {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.optional-fields__heading {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--stone);
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brass);
+}
+
+.status-banner {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  border: 1px solid transparent;
+}
+
+.status-banner:empty {
+  display: none;
+}
+
+.status-banner[data-status-type="success"] {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: rgba(30, 77, 46, 0.24);
+}
+
+.status-banner[data-status-type="error"] {
+  background: var(--err-bg);
+  color: var(--err-ink);
+  border-color: rgba(142, 44, 34, 0.24);
+}
+
+.status-banner[data-status-type="info"] {
+  background: var(--info-bg);
+  color: var(--info-ink);
+  border-color: var(--rule);
+}
+
+.sync-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sync-option {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--wall-limestone);
+  padding: 16px;
+}
+
+.sync-option__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brass);
+  margin-bottom: 4px;
+}
+
+.sync-option__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sync-option__copy {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--stone);
+  line-height: 1.56;
+}
+
+/* Harmonize shared SamiAdmin list rows */
+.sami-admin-row {
+  background: var(--wall-limestone);
+  border-color: var(--rule);
+}
+
+.sami-admin-row__thumb {
+  background: var(--floor-limestone);
+  border: 1px solid var(--rule);
+}
+
+.sami-admin-row__title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+.sami-admin-btn {
+  background: var(--surface-paper);
+  border-color: var(--rule-strong);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.sami-admin-btn:hover:not(:disabled) {
+  border-color: var(--brass);
+  background: var(--surface-pure);
+}
+
+/* ==========================================================================
+   Designed Gallery Exit Colophon Footer (Warm Limestone Floor Band #DFDCD3)
+   ========================================================================== */
+
+.site-footer {
+  margin-top: auto;
+  background-color: var(--floor-limestone);
+  border-top: 0;
+  color: var(--ink);
+}
+
+.site-footer__inner {
+  padding-top: clamp(56px, 8vw, 96px);
+  padding-bottom: clamp(40px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 5vw, 56px);
+}
+
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+}
+
+.site-footer__wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 55, "WONK" 0;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: color 180ms ease;
+}
+
+.site-footer__link:hover {
+  color: var(--brass);
+}
+
+.site-footer__link[aria-current="page"] {
+  color: var(--brass);
+  font-weight: 500;
+}
+
+.site-footer__link--studio {
+  color: var(--stone);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(21, 21, 19, 0.09);
+}
+
+.site-footer__copy {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--stone);
+}
+
+.site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition: color 180ms ease;
+}
+
+.footer-social-link:hover {
+  color: var(--brass);
+}
+
+.footer-social-link svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile 375px & Tablet)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .thesis-wall__grid,
+  .artist-layout,
+  .contact-layout,
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .thesis-wall__portrait {
+    align-items: flex-start;
+  }
+
+  .artist-portrait-col {
+    position: static;
+  }
+
+  .wall-hanging,
+  .wall-hanging:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .wall-hanging:nth-child(even) .wall-hanging__trigger,
+  .wall-hanging:nth-child(even) .wall-placard {
+    order: initial;
+    justify-content: flex-start;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px var(--gutter) 22px;
+    background: var(--wall-limestone);
+    box-shadow: 0 22px 42px rgba(21, 21, 19, 0.12);
+    z-index: 80;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav__link {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 4px;
+    font-size: 1rem;
+  }
+
+  .site-nav__link[aria-current="page"]::after {
+    left: 0;
+    right: auto;
+    width: 28px;
+    bottom: 6px;
+  }
+
+  .featured-wall {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .featured-hanging:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .artist-bio-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field-pair,
+  .sync-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .mode-switch {
+    width: 100%;
+  }
+
+  .mode-switch__btn {
+    flex: 1 1 0;
+  }
+
+  .entrance-wall__baseline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

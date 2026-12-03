@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sami Baaklini — Portfolio Redesign Showcase</title>
+  <style>
+    :root {
+      --bar-bg: #141413;
+      --bar-surface: #1f1f1d;
+      --bar-border: #2e2d2a;
+      --bar-text: #f3f1ec;
+      --bar-muted: #a6a298;
+      --bar-accent: #e7dfd1;
+      --bar-accent-ink: #141413;
+      --stage-bg: #e9e6df;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--stage-bg);
+      color: var(--bar-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .launcher-bar {
+      flex: 0 0 auto;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-border);
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      z-index: 20;
+    }
+
+    .launcher-top {
+      display: contents;
+    }
+
+    .launcher-toggle {
+      display: none;
+    }
+
+    .launcher-section {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .launcher-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 10px;
+      margin-right: 4px;
+      border-right: 1px solid var(--bar-border);
+      text-decoration: none;
+      color: var(--bar-text);
+    }
+
+    .launcher-brand__logo {
+      height: 24px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: invert(1) brightness(1.08);
+    }
+
+    .launcher-brand__label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bar-muted);
+      white-space: nowrap;
+    }
+
+    .launcher-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .launcher-group--segmented {
+      background: var(--bar-surface);
+      border: 1px solid var(--bar-border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .launcher-group--concepts {
+      padding-block: 4px;
+      padding-inline: 4px;
+    }
+
+    .launcher-btn,
+    .launcher-link {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--bar-muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .launcher-btn:hover,
+    .launcher-link:hover {
+      color: var(--bar-text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .launcher-btn:focus-visible,
+    .launcher-link:focus-visible {
+      outline: 2px solid var(--bar-accent);
+      outline-offset: 1px;
+    }
+
+    .launcher-btn[aria-pressed="true"],
+    .launcher-btn.is-active {
+      background: var(--bar-accent);
+      color: var(--bar-accent-ink);
+      font-weight: 600;
+    }
+
+    .launcher-pill {
+      border-color: var(--bar-border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .launcher-pill[aria-pressed="true"],
+    .launcher-pill.is-active {
+      background: rgba(231, 223, 209, 0.16);
+      border-color: rgba(231, 223, 209, 0.55);
+      color: var(--bar-text);
+    }
+
+    .launcher-link--muted {
+      border-color: var(--bar-border);
+      color: var(--bar-muted);
+    }
+
+    .launcher-link--cta {
+      border-color: rgba(231, 223, 209, 0.4);
+      color: var(--bar-accent);
+    }
+
+    .launcher-link--cta:hover {
+      background: var(--bar-accent);
+      color: var(--bar-accent-ink);
+    }
+
+    .launcher-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+      background: var(--stage-bg);
+      transition: padding 180ms ease;
+    }
+
+    .launcher-stage[data-view="mobile"][data-phone-bezel="true"] {
+      padding: 16px 12px;
+      align-items: center;
+      background-image: radial-gradient(rgba(20, 20, 19, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .launcher-frame-shell {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      overflow: hidden;
+      transition: width 220ms ease, height 220ms ease, border-radius 220ms ease, box-shadow 220ms ease;
+    }
+
+    .launcher-stage[data-view="mobile"][data-phone-bezel="true"] .launcher-frame-shell {
+      width: 375px;
+      max-width: 100%;
+      height: min(812px, 100%);
+      border-radius: 26px;
+      border: 1px solid #c9c4b9;
+      box-shadow: 0 24px 60px rgba(20, 20, 19, 0.18), 0 4px 14px rgba(20, 20, 19, 0.08);
+    }
+
+    .launcher-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .launcher-bar {
+        padding: 8px 10px;
+        gap: 6px 10px;
+      }
+
+      .launcher-brand__label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .launcher-bar {
+        gap: 6px;
+      }
+
+      .launcher-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .launcher-brand {
+        min-height: 44px;
+        min-width: 44px;
+        padding-right: 8px;
+        margin-right: 0;
+      }
+
+      .launcher-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 12px;
+        border-color: var(--bar-border);
+        background: var(--bar-surface);
+        color: var(--bar-text);
+      }
+
+      .launcher-btn,
+      .launcher-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+
+      .launcher-group--concepts,
+      .launcher-group--pages,
+      .launcher-section--actions {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding-block: 4px;
+      }
+
+      .launcher-section--actions > .launcher-group {
+        flex-wrap: nowrap;
+        flex: 0 0 auto;
+      }
+
+      .launcher-group--concepts::-webkit-scrollbar,
+      .launcher-group--pages::-webkit-scrollbar,
+      .launcher-section--actions::-webkit-scrollbar {
+        display: none;
+      }
+
+      .launcher-bar[data-collapsed="true"] .launcher-group--concepts,
+      .launcher-bar[data-collapsed="true"] .launcher-group--pages,
+      .launcher-bar[data-collapsed="true"] .launcher-section--actions {
+        display: none;
+      }
+    }
+
+    @media (min-width: 421px) and (max-width: 600px) {
+      .launcher-stage[data-view="mobile"][data-phone-bezel="true"] {
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .launcher-stage[data-view="mobile"] {
+        padding: 0;
+        background-image: none;
+      }
+
+      .launcher-stage[data-view="mobile"] .launcher-frame-shell {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="launcher-bar" data-launcher-bar data-collapsed="false" aria-label="Concept Showcase Controls">
+    <h1 class="sr-only">Sami Baaklini — Portfolio Redesign Showcase</h1>
+    <div class="launcher-section">
+      <div class="launcher-top">
+        <a class="launcher-brand" href="index.html" aria-label="Sami Baaklini Showcase Home">
+          <img class="launcher-brand__logo" src="assets/images/logo.png?v=2" alt="Sami Baaklini">
+          <span class="launcher-brand__label">Showcase</span>
+        </a>
+        <button
+          type="button"
+          class="launcher-btn launcher-toggle"
+          data-launcher-toggle
+          aria-expanded="true"
+          aria-controls="launcher-concepts launcher-pages launcher-actions"
+        >Hide Controls</button>
+      </div>
+
+      <div id="launcher-concepts" class="launcher-group launcher-group--segmented launcher-group--concepts" role="group" aria-label="Portfolio Concepts">
+        <button type="button" class="launcher-btn is-active" data-concept="architectural-bleed" aria-pressed="true">1. Architectural Bleed</button>
+        <button type="button" class="launcher-btn" data-concept="insitu-gallery" aria-pressed="false">2. In-Situ Wall</button>
+      </div>
+
+      <div id="launcher-pages" class="launcher-group launcher-group--pages" role="group" aria-label="Concept Pages">
+        <button type="button" class="launcher-btn launcher-pill is-active" data-page="index.html" aria-pressed="true">Home</button>
+        <button type="button" class="launcher-btn launcher-pill" data-page="artist.html" aria-pressed="false">The Artist</button>
+        <button type="button" class="launcher-btn launcher-pill" data-page="gallery.html" aria-pressed="false">Gallery</button>
+        <button type="button" class="launcher-btn launcher-pill" data-page="contact.html" aria-pressed="false">Contact</button>
+        <button type="button" class="launcher-btn launcher-pill" data-page="admin.html" aria-pressed="false">Admin Upload</button>
+      </div>
+    </div>
+
+    <div id="launcher-actions" class="launcher-section launcher-section--actions">
+      <div class="launcher-group launcher-group--segmented" role="group" aria-label="Viewport Size">
+        <button type="button" class="launcher-btn is-active" data-viewport="desktop" aria-pressed="true">Desktop (100%)</button>
+        <button type="button" class="launcher-btn" data-viewport="mobile" aria-pressed="false">Phone (375px)</button>
+      </div>
+
+      <nav class="launcher-group launcher-group--routes" aria-label="Direct Routes">
+        <a class="launcher-link launcher-link--muted" href="admin/index.html" data-launcher-admin>Studio Uploader</a>
+        <a class="launcher-link launcher-link--cta" href="concepts/architectural-bleed/index.html" target="_blank" rel="noopener noreferrer" data-launcher-open>Open Full Tab &#8599;</a>
+      </nav>
+    </div>
+
+    <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-launcher-status></div>
+  </header>
+
+  <main class="launcher-stage" data-launcher-stage data-view="desktop" data-phone-bezel="false">
+    <div class="launcher-frame-shell">
+      <iframe
+        class="launcher-frame"
+        data-launcher-frame
+        title="Fine Art Gallery Concepts — Architectural Bleed · Home preview"
+        src="concepts/architectural-bleed/index.html"
+      ></iframe>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CONCEPTS = [
+        'architectural-bleed',
+        'insitu-gallery'
+      ];
+      var CONCEPT_LABELS = {
+        'architectural-bleed': 'Architectural Bleed',
+        'insitu-gallery': 'In-Situ Wall'
+      };
+      var PAGES = ['index.html', 'artist.html', 'gallery.html', 'contact.html', 'admin.html'];
+      var PAGE_LABELS = {
+        'index.html': 'Home',
+        'artist.html': 'The Artist',
+        'gallery.html': 'Gallery',
+        'contact.html': 'Contact',
+        'admin.html': 'Admin Upload'
+      };
+      var VIEWS = ['desktop', 'mobile'];
+
+      var barEl = document.querySelector('[data-launcher-bar]');
+      var toggleBtn = document.querySelector('[data-launcher-toggle]');
+      var statusEl = document.querySelector('[data-launcher-status]');
+      var conceptButtons = Array.prototype.slice.call(document.querySelectorAll('[data-concept]'));
+      var pageButtons = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+      var viewportButtons = Array.prototype.slice.call(document.querySelectorAll('[data-viewport]'));
+      var stageEl = document.querySelector('[data-launcher-stage]');
+      var frameEl = document.querySelector('[data-launcher-frame]');
+      var openLinkEl = document.querySelector('[data-launcher-open]');
+
+      var state = {
+        concept: 'architectural-bleed',
+        page: 'index.html',
+        view: 'desktop'
+      };
+
+      function readQueryState() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var qConcept = params.get('concept');
+          var qPage = params.get('page');
+          var qView = params.get('view');
+          if (CONCEPTS.indexOf(qConcept) !== -1) state.concept = qConcept;
+          if (PAGES.indexOf(qPage) !== -1) state.page = qPage;
+          if (VIEWS.indexOf(qView) !== -1) state.view = qView;
+        } catch (_) {
+          // Ignore URLSearchParams issues
+        }
+      }
+
+      function syncUrl() {
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('concept', state.concept);
+          url.searchParams.set('page', state.page);
+          url.searchParams.set('view', state.view);
+          window.history.replaceState(null, '', url.toString());
+        } catch (_) {
+          // Safe no-op under restricted origins
+        }
+      }
+
+      function buildTargetUrl() {
+        return 'concepts/' + state.concept + '/' + state.page;
+      }
+
+      function syncStageBezel() {
+        if (!stageEl) return;
+        var showBezel = state.view === 'mobile' && window.innerWidth > 420;
+        stageEl.setAttribute('data-phone-bezel', showBezel ? 'true' : 'false');
+      }
+
+      function syncActiveButtons() {
+        conceptButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-concept') === state.concept;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active && typeof btn.scrollIntoView === 'function') {
+            try {
+              btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (_) {
+              // Ignore in environments without scrollIntoView options
+            }
+          }
+        });
+
+        pageButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-page') === state.page;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        viewportButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-viewport') === state.view;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function render(updateFrameSrc, announce) {
+        var target = buildTargetUrl();
+        var conceptLabel = CONCEPT_LABELS[state.concept] || state.concept;
+        var pageLabel = PAGE_LABELS[state.page] || state.page;
+        var viewLabel = state.view === 'mobile' ? 'Phone 375px' : 'Desktop 100%';
+
+        syncActiveButtons();
+
+        if (stageEl) {
+          stageEl.setAttribute('data-view', state.view);
+        }
+        syncStageBezel();
+
+        if (openLinkEl) {
+          openLinkEl.setAttribute('href', target);
+        }
+        if (frameEl) {
+          frameEl.setAttribute('title', 'Sami Baaklini — ' + conceptLabel + ' · ' + pageLabel + ' preview');
+          if (updateFrameSrc && frameEl.getAttribute('src') !== target) {
+            frameEl.setAttribute('src', target);
+          }
+        }
+        if (announce && statusEl) {
+          statusEl.textContent = 'Showing ' + conceptLabel + ' — ' + pageLabel + ' (' + viewLabel + ').';
+        }
+        syncUrl();
+      }
+
+      if (toggleBtn && barEl) {
+        toggleBtn.addEventListener('click', function () {
+          var isCollapsed = barEl.getAttribute('data-collapsed') === 'true';
+          var nextCollapsed = !isCollapsed;
+          barEl.setAttribute('data-collapsed', nextCollapsed ? 'true' : 'false');
+          toggleBtn.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+          toggleBtn.textContent = nextCollapsed ? 'Controls' : 'Hide Controls';
+        });
+      }
+
+      conceptButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextConcept = btn.getAttribute('data-concept');
+          if (CONCEPTS.indexOf(nextConcept) === -1 || nextConcept === state.concept) return;
+          state.concept = nextConcept;
+          render(true, true);
+        });
+      });
+
+      pageButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextPage = btn.getAttribute('data-page');
+          if (PAGES.indexOf(nextPage) === -1 || nextPage === state.page) return;
+          state.page = nextPage;
+          render(true, true);
+        });
+      });
+
+      viewportButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextView = btn.getAttribute('data-viewport');
+          if (VIEWS.indexOf(nextView) === -1 || nextView === state.view) return;
+          state.view = nextView;
+          render(false, true);
+        });
+      });
+
+      window.addEventListener('resize', syncStageBezel);
+
+      if (frameEl) {
+        frameEl.addEventListener('load', function () {
+          try {
+            var pathname = frameEl.contentWindow.location.pathname || '';
+            var match = pathname.match(/\/concepts\/([^/]+)\/([^/]+)$/);
+            if (
+              match &&
+              CONCEPTS.indexOf(match[1]) !== -1 &&
+              PAGES.indexOf(match[2]) !== -1 &&
+              (match[1] !== state.concept || match[2] !== state.page)
+            ) {
+              state.concept = match[1];
+              state.page = match[2];
+              render(false, true);
+            }
+          } catch (_) {
+            // Ignore cross-origin / file:// location access restrictions
+          }
+        });
+      }
+
+      readQueryState();
+      render(true, false);
+    })();
+  </script>
+</body>
+</html>

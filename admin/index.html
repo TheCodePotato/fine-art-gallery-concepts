@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Painting — Sami Baaklini Studio</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-subtle: #faf9f6;
+      --ink: #161614;
+      --muted: #605e58;
+      --border: #e3e0d8;
+      --border-strong: #c9c4b8;
+      --accent: #181816;
+      --accent-ink: #ffffff;
+      --ok-bg: #edf7f0;
+      --ok-ink: #1e5b34;
+      --err-bg: #fdf1ef;
+      --err-ink: #9c2b1f;
+      --info-bg: #f2f1ed;
+      --info-ink: #383631;
+      --admin-border: #e3e0d8;
+      --admin-surface: #faf9f6;
+      --radius: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .studio-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-header__inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .studio-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .studio-brand__logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .studio-brand__meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .studio-brand__title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .studio-brand__sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .studio-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .studio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .studio-pill:hover {
+      background: var(--bg);
+      border-color: var(--border-strong);
+    }
+
+    .studio-pill--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .studio-pill--primary:hover {
+      background: #2e2d29;
+      border-color: #2e2d29;
+    }
+
+    .studio-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .studio-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-heading {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .studio-lead {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 58ch;
+    }
+
+    .steps-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .step-chip__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .studio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .panel__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    .panel__title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .panel__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      background: var(--bg);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 48px;
+    }
+
+    .btn--primary:hover {
+      background: #2f2e2b;
+      border-color: #2f2e2b;
+    }
+
+    .btn--danger {
+      border-color: rgba(156, 43, 31, 0.35);
+      color: var(--err-ink);
+    }
+
+    .btn--danger:hover {
+      background: var(--err-bg);
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.is-dragover {
+      border-color: var(--accent);
+      background: #f1eee7;
+    }
+
+    .dropzone:focus-visible,
+    [data-admin-dropzone]:focus-visible,
+    [data-admin-dropzone]:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-color: var(--accent);
+    }
+
+    .dropzone__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .dropzone__title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .dropzone__hint {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dropzone__input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .preview-box {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      padding: 12px;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .preview-placeholder {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview-box[data-has-image="true"] .preview-placeholder {
+      display: none;
+    }
+
+    .preview-info,
+    [data-admin-preview-info] {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-info:empty {
+      display: none;
+    }
+
+    .admin-form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .optional-group {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .optional-group__title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field__label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field__input {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      padding: 11px 12px;
+      min-height: 46px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .field__input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      border: 1px solid transparent;
+    }
+
+    .status-banner:empty {
+      display: none;
+    }
+
+    .status-banner[data-status-type="success"] {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: rgba(30, 91, 52, 0.22);
+    }
+
+    .status-banner[data-status-type="error"] {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border-color: rgba(156, 43, 31, 0.22);
+    }
+
+    .status-banner[data-status-type="info"] {
+      background: var(--info-bg);
+      color: var(--info-ink);
+      border-color: var(--border);
+    }
+
+    .sync-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sync-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      padding: 16px;
+    }
+
+    .sync-card__tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sync-card__title {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .sync-card__copy {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .concept-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .concept-strip__label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .studio-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .studio-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .studio-social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .studio-social a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .studio-header__inner,
+      .studio-main,
+      .studio-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .field-grid,
+      .sync-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-header__inner">
+      <a class="studio-brand" href="../index.html">
+        <img class="studio-brand__logo" src="../assets/images/logo.png?v=2" alt="Sami Baaklini">
+        <span class="studio-brand__meta">
+          <span class="studio-brand__title">Sami Baaklini — Studio</span>
+          <span class="studio-brand__sub">Simple Painting Uploader</span>
+        </span>
+      </a>
+
+      <nav class="studio-nav" aria-label="Studio Navigation">
+        <a class="studio-pill studio-pill--primary" href="../index.html">&#8592; Back to Showcase</a>
+        <a class="studio-pill" href="../concepts/architectural-bleed/gallery.html">Architectural Bleed</a>
+        <a class="studio-pill" href="../concepts/insitu-gallery/gallery.html">In-Situ Wall</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <section class="studio-intro" aria-labelledby="studio-title">
+      <div>
+        <h1 class="studio-heading" id="studio-title">Post a Painting</h1>
+        <p class="studio-lead">
+          Take or pick a photo from your phone or computer, add a title, and publish straight to your gallery. Photos are resized automatically.
+        </p>
+        <div class="steps-bar" aria-label="Three simple steps">
+          <span class="step-chip"><span class="step-chip__num">1</span> Pick a photo</span>
+          <span class="step-chip"><span class="step-chip__num">2</span> Add title</span>
+          <span class="step-chip"><span class="step-chip__num">3</span> Publish</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <section class="panel" aria-labelledby="upload-panel-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="upload-panel-title">New Painting</h2>
+        </div>
+
+        <div
+          class="dropzone"
+          data-admin-dropzone
+          tabindex="0"
+          role="button"
+          aria-controls="admin-file-input"
+          aria-label="Choose a painting photo or drop it here"
+        >
+          <span class="dropzone__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </span>
+          <p class="dropzone__title">Tap to pick a photo from your phone or computer</p>
+          <p class="dropzone__hint">Or drag and drop a PNG, JPG, or WEBP painting photo here</p>
+          <label class="btn" for="admin-file-input">Choose Photo</label>
+          <input
+            class="dropzone__input"
+            id="admin-file-input"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/*"
+            tabindex="-1"
+            data-admin-file
+          >
+        </div>
+
+        <div class="preview-box" data-admin-preview>
+          <span class="preview-placeholder">Your painting preview will appear here</span>
+        </div>
+        <p class="preview-info" data-admin-preview-info></p>
+
+        <form class="admin-form" data-admin-form novalidate>
+          <div class="field">
+            <label class="field__label" for="admin-title">Painting Title</label>
+            <input
+              class="field__input"
+              id="admin-title"
+              name="title"
+              type="text"
+              placeholder="e.g. Mediterranean Twilight"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="admin-note">Short phrase or artist note (optional)</label>
+            <input
+              class="field__input"
+              id="admin-note"
+              name="note"
+              type="text"
+              maxlength="160"
+              placeholder="A brief thought about the work, if you wish"
+            >
+          </div>
+
+          <div class="optional-group">
+            <p class="optional-group__title">Optional artwork details</p>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field__label" for="admin-medium">Medium</label>
+                <input
+                  class="field__input"
+                  id="admin-medium"
+                  name="medium"
+                  type="text"
+                  value="Oil &amp; Acrylic on Canvas"
+                >
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="admin-dimensions">Size</label>
+                <input
+                  class="field__input"
+                  id="admin-dimensions"
+                  name="dimensions"
+                  type="text"
+                  placeholder="e.g. 80 × 100 cm"
+                >
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="admin-year">Year</label>
+              <input
+                class="field__input"
+                id="admin-year"
+                name="year"
+                type="text"
+                inputmode="numeric"
+                placeholder="2026"
+              >
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" name="featured">
+              <span>Show this painting on the Home page</span>
+            </label>
+          </div>
+
+          <button class="btn btn--primary" type="submit">Publish Painting</button>
+        </form>
+
+        <div class="status-banner" data-admin-status role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="studio-stack">
+        <section class="panel" aria-labelledby="catalog-panel-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="catalog-panel-title">
+              Published Paintings
+              <span class="count-badge" data-admin-count>0</span>
+            </h2>
+
+            <div class="panel__actions">
+              <button class="btn" type="button" data-admin-export>Export Backup</button>
+              <button class="btn btn--danger" type="button" data-admin-reset>Reset Demo</button>
+            </div>
+          </div>
+
+          <div data-admin-list></div>
+        </section>
+
+        <section class="panel" aria-labelledby="sync-panel-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="sync-panel-title">Two Simple Ways to Publish Live</h2>
+          </div>
+
+          <div class="sync-grid">
+            <article class="sync-card">
+              <span class="sync-card__tag">Option A · Instant Phone Upload</span>
+              <h3 class="sync-card__title">Private Studio Page (/admin)</h3>
+              <p class="sync-card__copy">
+                Bookmark this password-protected page on your phone or laptop. Pick a painting photo, type a title, and tap Publish—it goes live right away with automatic photo optimization.
+              </p>
+            </article>
+
+            <article class="sync-card">
+              <span class="sync-card__tag">Option B · Folder Drop</span>
+              <h3 class="sync-card__title">Google Drive Folder Sync</h3>
+              <p class="sync-card__copy">
+                Prefer no new website logins? Simply drop new painting photos into a private Google Drive folder you already use, and the gallery syncs and publishes them automatically.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <span>&copy; 2026 Sami Baaklini &mdash; All Paintings Reserved</span>
+    <div class="studio-social">
+      <a href="https://www.facebook.com/sami.baaklini" target="_blank" rel="noopener noreferrer" aria-label="Sami Baaklini on Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+      <a href="https://www.instagram.com/sami_baaklini/" target="_blank" rel="noopener noreferrer" aria-label="Sami Baaklini on Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../shared/gallery-store.js"></script>
+  <script src="../shared/admin.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.SamiAdmin) {
+        window.SamiAdmin.init({ confirmReset: false });
+      }
+    })();
+  </script>
+</body>
+</html>

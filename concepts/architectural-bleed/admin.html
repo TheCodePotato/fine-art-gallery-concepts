@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Upload — Sami Baaklini</title>
+  <meta name="description" content="Three-step studio tool to add, reorder, and export paintings for Sami Baaklini's gallery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="ab-container site-header__inner">
+      <a class="site-brand" href="./index.html" aria-label="Sami Baaklini — Home">
+        <img class="site-brand__mark" src="../../assets/images/logo.png?v=2" alt="Sami Baaklini">
+      </a>
+
+      <button
+        type="button"
+        class="site-nav__toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation"
+      >
+        <span class="site-nav__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" data-nav-menu aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="./index.html">Home</a></li>
+          <li><a class="site-nav__link" href="./gallery.html">Works</a></li>
+          <li><a class="site-nav__link" href="./artist.html">The Artist</a></li>
+          <li><a class="site-nav__link" href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="admin-page">
+    <div class="ab-container">
+      <div class="admin-header">
+        <h1 class="admin-header__title">Studio Upload</h1>
+        <p class="admin-header__sub">Add a finished canvas directly from your phone or computer in three steps. New paintings appear immediately in the gallery.</p>
+      </div>
+
+      <div class="admin-steps-strip" aria-label="Upload steps overview">
+        <div class="admin-step-pill">1. Pick a photo</div>
+        <div class="admin-step-pill">2. Add title</div>
+        <div class="admin-step-pill">3. Publish</div>
+      </div>
+
+      <div class="admin-grid">
+        <section class="admin-card" aria-labelledby="upload-form-heading">
+          <h2 id="upload-form-heading" class="admin-card__title">Add a Painting</h2>
+          <p class="admin-card__desc">Photos are automatically resized for smooth viewing without cropping.</p>
+
+          <form data-admin-form novalidate>
+            <div class="admin-step-block">
+              <h3 class="admin-step-heading">1. Pick a photo</h3>
+              <div
+                class="admin-dropzone"
+                data-admin-dropzone
+                role="button"
+                tabindex="0"
+                aria-label="Choose or drop a painting photo"
+              >
+                <span class="admin-dropzone__cta">Tap to choose a photo or drop it here</span>
+                <span class="admin-dropzone__hint">JPG, PNG, or WEBP from phone camera or studio folder</span>
+                <input
+                  class="admin-dropzone__file"
+                  type="file"
+                  accept="image/*"
+                  data-admin-file
+                  tabindex="-1"
+                  aria-label="Painting photo file"
+                >
+              </div>
+              <div class="admin-preview" data-admin-preview></div>
+              <div class="admin-preview-info" data-admin-preview-info></div>
+            </div>
+
+            <div class="admin-step-block">
+              <h3 class="admin-step-heading">2. Add title</h3>
+              <div class="admin-fields">
+                <div class="ab-field">
+                  <label class="ab-label" for="admin-title">Title</label>
+                  <input
+                    class="ab-input"
+                    id="admin-title"
+                    name="title"
+                    type="text"
+                    placeholder="e.g. Autumn Study in Red"
+                    required
+                  >
+                </div>
+
+                <div class="ab-field">
+                  <label class="ab-label" for="admin-note">
+                    Short note <span class="ab-label__opt">(optional)</span>
+                  </label>
+                  <textarea
+                    class="ab-textarea"
+                    id="admin-note"
+                    name="note"
+                    rows="2"
+                    style="min-height: 76px;"
+                    placeholder="Optional single sentence shown in italics beneath the title"
+                  ></textarea>
+                </div>
+
+                <details class="admin-optional">
+                  <summary>Optional details — medium, dimensions, year, home feature</summary>
+                  <div class="admin-optional__body">
+                    <div class="ab-field">
+                      <label class="ab-label" for="admin-medium">Medium</label>
+                      <input
+                        class="ab-input"
+                        id="admin-medium"
+                        name="medium"
+                        type="text"
+                        placeholder="Oil &amp; Acrylic on Canvas"
+                      >
+                    </div>
+
+                    <div class="admin-fields-row">
+                      <div class="ab-field">
+                        <label class="ab-label" for="admin-dimensions">Dimensions</label>
+                        <input
+                          class="ab-input"
+                          id="admin-dimensions"
+                          name="dimensions"
+                          type="text"
+                          placeholder="90 × 75 cm"
+                        >
+                      </div>
+
+                      <div class="ab-field">
+                        <label class="ab-label" for="admin-year">Year</label>
+                        <input
+                          class="ab-input"
+                          id="admin-year"
+                          name="year"
+                          type="text"
+                          inputmode="numeric"
+                          placeholder="2026"
+                        >
+                      </div>
+                    </div>
+
+                    <label class="admin-checkbox">
+                      <input type="checkbox" name="featured">
+                      <span>Feature on the Home page</span>
+                    </label>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="admin-step-block">
+              <h3 class="admin-step-heading">3. Publish</h3>
+              <div class="admin-submit-row">
+                <button class="ab-btn admin-submit-btn" type="submit">Publish Painting</button>
+                <p class="admin-status" data-admin-status role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-card" aria-labelledby="catalog-heading">
+          <div class="admin-catalog-head">
+            <div>
+              <h2 id="catalog-heading" class="admin-card__title">Current Paintings</h2>
+              <p class="admin-card__desc">Reorder or remove works anytime.</p>
+            </div>
+            <span class="admin-catalog-count"><strong data-admin-count>0</strong> works</span>
+          </div>
+
+          <div data-admin-list></div>
+
+          <div class="admin-toolbar">
+            <button type="button" class="ab-btn ab-btn--quiet" data-admin-export>Export gallery.json</button>
+            <button type="button" class="ab-btn ab-btn--quiet" data-admin-reset>Reset to defaults</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="publish-guide" aria-labelledby="publish-guide-heading">
+        <h2 id="publish-guide-heading" class="publish-guide__title">Two Simple Ways to Publish Live</h2>
+        <p class="publish-guide__lead">
+          Changes made on this preview page save immediately in your browser so you can check the gallery right away. When the live website launches, choose whichever publishing habit feels easiest:
+        </p>
+
+        <div class="publish-guide__options">
+          <div class="publish-option">
+            <h3 class="publish-option__title">Private /admin Page</h3>
+            <p class="publish-option__text">
+              Open a password-protected version of this exact 3-step page on your phone or computer. Pick a photo, type the title, and tap Publish Painting — the live website updates automatically for every visitor without touching code or files.
+            </p>
+          </div>
+
+          <div class="publish-option">
+            <h3 class="publish-option__title">Google Drive Folder Sync</h3>
+            <p class="publish-option__text">
+              Drop finished painting photos into a private Google Drive folder named by painting title. Once a day (or on click), the website automatically pulls any new photos from that folder and adds them to the gallery.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="closing-chamber ab-dark">
+    <div class="ab-container closing-chamber__inner">
+      <div class="closing-chamber__top">
+        <a class="closing-chamber__cta" href="./contact.html">
+          <span>Private acquisitions, exhibitions, and studio correspondence</span>
+          <span class="closing-chamber__cta-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="closing-chamber__links">
+          <a
+            class="closing-chamber__link"
+            href="https://www.instagram.com/sami_baaklini/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Instagram</a>
+          <a
+            class="closing-chamber__link"
+            href="https://www.facebook.com/sami.baaklini"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Facebook</a>
+          <a class="closing-chamber__link closing-chamber__link--studio" href="./admin.html" aria-current="page">Studio</a>
+        </div>
+      </div>
+
+      <p class="closing-chamber__wordmark">SAMI BAAKLINI</p>
+
+      <div class="closing-chamber__base">
+        <p class="closing-chamber__copy">© 2026 Sami Baaklini — All Paintings Reserved</p>
+        <nav class="closing-chamber__nav" aria-label="Footer">
+          <a href="./index.html">Home</a>
+          <a href="./gallery.html">Works</a>
+          <a href="./artist.html">The Artist</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/gallery-store.js"></script>
+  <script src="../../shared/admin.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

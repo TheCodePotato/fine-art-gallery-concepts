@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio — Sami Baaklini</title>
+  <meta name="description" content="Simple 3-step studio uploader to hang new paintings on Sami Baaklini's gallery wall.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html" aria-label="Sami Baaklini — Home">
+        <img class="brand__logo" src="../../assets/images/logo.png?v=2" alt="Sami Baaklini">
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" data-nav-menu aria-label="Primary navigation">
+        <a class="site-nav__link" href="./index.html">Home</a>
+        <a class="site-nav__link" href="./gallery.html">Works</a>
+        <a class="site-nav__link" href="./artist.html">The Artist</a>
+        <a class="site-nav__link" href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="studio-room" aria-labelledby="studio-title">
+      <div class="container">
+        <div class="studio-intro">
+          <h1 class="section-heading" id="studio-title">Post a New Painting</h1>
+          <p class="section-subtitle">
+            Pick a photo from your phone or computer, add a title, and hang it straight onto the gallery wall. Photos are sized automatically so every brushstroke stays clear.
+          </p>
+
+          <div class="studio-steps" aria-label="Three simple steps">
+            <span class="step-pill"><span class="step-pill__dot" aria-hidden="true"></span>1. Pick a photo</span>
+            <span class="step-pill"><span class="step-pill__dot" aria-hidden="true"></span>2. Add title</span>
+            <span class="step-pill"><span class="step-pill__dot" aria-hidden="true"></span>3. Publish</span>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <section class="studio-panel" aria-labelledby="new-painting-title">
+            <div class="studio-panel__head">
+              <h2 class="studio-panel__title" id="new-painting-title">Hang a Painting</h2>
+            </div>
+
+            <div
+              class="dropzone"
+              data-admin-dropzone
+              tabindex="0"
+              role="button"
+              aria-controls="insitu-admin-file"
+              aria-label="Choose a painting photo or drop it here"
+            >
+              <span class="dropzone__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </span>
+              <p class="dropzone__title">Tap to pick a painting photo</p>
+              <p class="dropzone__hint">Or drag and drop a JPG, PNG, or WEBP file here</p>
+              <label class="btn" for="insitu-admin-file">Choose Photo</label>
+              <input
+                class="dropzone__input"
+                id="insitu-admin-file"
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/*"
+                tabindex="-1"
+                data-admin-file
+              >
+            </div>
+
+            <div class="upload-preview" data-admin-preview>
+              <span class="upload-preview__placeholder">Your painting preview will appear here</span>
+            </div>
+            <p class="upload-preview__info" data-admin-preview-info></p>
+
+            <form class="admin-form" data-admin-form novalidate>
+              <div class="field">
+                <label class="field__label" for="insitu-title">Painting Title</label>
+                <input
+                  class="field__input"
+                  id="insitu-title"
+                  name="title"
+                  type="text"
+                  placeholder="e.g. Mediterranean Morning"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="insitu-note">
+                  Short artist note <span class="field__hint">(optional)</span>
+                </label>
+                <input
+                  class="field__input"
+                  id="insitu-note"
+                  name="note"
+                  type="text"
+                  maxlength="160"
+                  placeholder="A quiet phrase for the wall caption, if you wish"
+                >
+              </div>
+
+              <div class="optional-fields">
+                <p class="optional-fields__heading">Optional wall details</p>
+
+                <div class="field-pair">
+                  <div class="field">
+                    <label class="field__label" for="insitu-medium">Medium</label>
+                    <input
+                      class="field__input"
+                      id="insitu-medium"
+                      name="medium"
+                      type="text"
+                      value="Oil &amp; Acrylic on Canvas"
+                    >
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="insitu-dimensions">Dimensions</label>
+                    <input
+                      class="field__input"
+                      id="insitu-dimensions"
+                      name="dimensions"
+                      type="text"
+                      placeholder="e.g. 90 × 75 cm"
+                    >
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="insitu-year">Year</label>
+                  <input
+                    class="field__input"
+                    id="insitu-year"
+                    name="year"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="2026"
+                  >
+                </div>
+
+                <label class="checkbox-field">
+                  <input type="checkbox" name="featured">
+                  <span>Show on the Home exhibition wall</span>
+                </label>
+              </div>
+
+              <button class="btn btn--primary" type="submit">Publish Painting</button>
+            </form>
+
+            <div class="status-banner" data-admin-status role="status" aria-live="polite"></div>
+          </section>
+
+          <div class="studio-stack">
+            <section class="studio-panel" aria-labelledby="wall-order-title">
+              <div class="studio-panel__head">
+                <h2 class="studio-panel__title" id="wall-order-title">
+                  On the Wall
+                  <span class="studio-count" data-admin-count>0</span>
+                </h2>
+
+                <div class="studio-panel__actions">
+                  <button class="btn" type="button" data-admin-export>Export JSON</button>
+                  <button class="btn btn--danger" type="button" data-admin-reset>Reset Demo</button>
+                </div>
+              </div>
+
+              <div data-admin-list></div>
+            </section>
+
+            <section class="studio-panel" aria-labelledby="publish-options-title">
+              <div class="studio-panel__head">
+                <h2 class="studio-panel__title" id="publish-options-title">Two Simple Ways to Publish Live</h2>
+              </div>
+
+              <div class="sync-options">
+                <article class="sync-option">
+                  <span class="sync-option__label">Option 1 · Instant on Phone</span>
+                  <h3 class="sync-option__title">Private /admin Page</h3>
+                  <p class="sync-option__copy">
+                    Keep this private studio page bookmarked on your phone or laptop. Pick a painting photo, add a title, and tap Publish—your gallery updates immediately with automatic image sizing.
+                  </p>
+                </article>
+
+                <article class="sync-option">
+                  <span class="sync-option__label">Option 2 · Zero Website Logins</span>
+                  <h3 class="sync-option__title">Google Drive Folder Sync</h3>
+                  <p class="sync-option__copy">
+                    Prefer to work straight from your folders? Drop new painting photos into a private Google Drive folder you already use, and the live gallery syncs and hangs them automatically.
+                  </p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <a class="site-footer__wordmark" href="./index.html">Sami Baaklini</a>
+
+        <div class="site-footer__nav">
+          <a class="site-footer__link" href="./gallery.html">Works</a>
+          <a class="site-footer__link" href="./artist.html">The Artist</a>
+          <a class="site-footer__link" href="./contact.html">Inquire</a>
+          <a class="site-footer__link site-footer__link--studio" href="./admin.html" aria-current="page">Studio</a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">© 2026 Sami Baaklini — All Paintings Reserved</p>
+
+        <div class="site-footer__social">
+          <a
+            class="footer-social-link"
+            href="https://www.facebook.com/sami.baaklini"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sami Baaklini on Facebook"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a
+            class="footer-social-link"
+            href="https://www.instagram.com/sami_baaklini/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sami Baaklini on Instagram"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/gallery-store.js"></script>
+  <script src="../../shared/admin.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

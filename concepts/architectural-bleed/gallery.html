@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works — Sami Baaklini</title>
+  <meta name="description" content="Oil and acrylic paintings by contemporary artist Sami Baaklini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="ab-container site-header__inner">
+      <a class="site-brand" href="./index.html" aria-label="Sami Baaklini — Home">
+        <img class="site-brand__mark" src="../../assets/images/logo.png?v=2" alt="Sami Baaklini">
+      </a>
+
+      <button
+        type="button"
+        class="site-nav__toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation"
+      >
+        <span class="site-nav__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" data-nav-menu aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="./index.html">Home</a></li>
+          <li><a class="site-nav__link" href="./gallery.html" aria-current="page">Works</a></li>
+          <li><a class="site-nav__link" href="./artist.html">The Artist</a></li>
+          <li><a class="site-nav__link" href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro" aria-labelledby="gallery-heading">
+      <div class="ab-container page-intro__inner">
+        <h1 id="gallery-heading" class="page-intro__title">Works</h1>
+        <p class="page-intro__count" data-gallery-count aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="gallery-wall" aria-label="Paintings catalog">
+      <div class="ab-container">
+        <div class="plate-grid plate-grid--gallery" data-gallery-grid aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing-chamber ab-dark">
+    <div class="ab-container closing-chamber__inner">
+      <div class="closing-chamber__top">
+        <a class="closing-chamber__cta" href="./contact.html">
+          <span>Private acquisitions, exhibitions, and studio correspondence</span>
+          <span class="closing-chamber__cta-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="closing-chamber__links">
+          <a
+            class="closing-chamber__link"
+            href="https://www.instagram.com/sami_baaklini/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Instagram</a>
+          <a
+            class="closing-chamber__link"
+            href="https://www.facebook.com/sami.baaklini"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Facebook</a>
+          <a class="closing-chamber__link closing-chamber__link--studio" href="./admin.html">Studio</a>
+        </div>
+      </div>
+
+      <p class="closing-chamber__wordmark">SAMI BAAKLINI</p>
+
+      <div class="closing-chamber__base">
+        <p class="closing-chamber__copy">© 2026 Sami Baaklini — All Paintings Reserved</p>
+        <nav class="closing-chamber__nav" aria-label="Footer">
+          <a href="./index.html">Home</a>
+          <a href="./gallery.html">Works</a>
+          <a href="./artist.html">The Artist</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../shared/gallery-store.js"></script>
+  <script src="../../shared/lightbox.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
